@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Panel</h2>
+<table border="1">
+    <tr><th>Name</th><th>Course</th><th>Document</th><th>Status</th><th>Action</th></tr>
+    {% for app in applications %}
+    <tr>
+        <td>{{ app.name }}</td>
+        <td>{{ app.course }}</td>
+        <td><a href="{{ url_for('uploaded_file', filename=app.file) }}">View</a></td>
+        <td>{{ app.status }}</td>
+        <td>
+            <form method="post" style="display:inline;">
+                <input type="hidden" name="app_id" value="{{ app._id }}">
+                <button name="action" value="approve">Approve</button>
+                <button name="action" value="reject">Reject</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{{ url_for('admin_logout') }}">Logout</a>
+{% endblock %}
